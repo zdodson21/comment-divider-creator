@@ -1,0 +1,207 @@
+<!-- 
+
+Copyright © 2026 Zachary Dodson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the “Software”), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comment Divider Creator</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    #generated-string {
+      border: 1px solid light-dark(black, white);
+      padding: 4px;
+      min-width: 200px;
+      min-height: 22px;
+      display: inline-block;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Comment Divider Creator</h1>
+  <a href="https://github.com/zdodson21/comment-divider-creator" target="_blank">This project on GitHub</a>
+
+  <hr>
+
+  <form action="" onsubmit="generateString(event)" autocomplete="off">
+    <div class="divider-label">
+      <label for="label">Divider Label</label>
+      <br>
+      <input type="text" name="label" id="label" placeholder="This text appears in divider...">
+    </div>
+
+    <div class="divider-style">
+      <p>Divider Style:</p>
+      <div class="divider-style-option">
+        <input type="radio" name="divider-style" id="dash-style" value="-" checked>
+        <label for="dash-style">-</label>
+      </div>
+      
+      <div class="divider-style-option">
+        <input type="radio" name="divider-style" id="hash-style" value="#">
+        <label for="hash-style">#</label>
+      </div>
+
+      <div class="divider-style-option">
+        <input type="radio" name="divider-style" id="underscore-style" value="_">
+        <label for="underscore-style">_</label>
+      </div>
+
+      <div class="divider-style-option">
+        <input type="radio" name="divider-style" id="percent-style" value="%">
+        <label for="percent-style">%</label>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="comment-style">
+      <p>Comment Style:</p>
+
+      <!-- JS -->
+      <div class="comment-style-option">
+        <input type="radio" name="comment-style" id="slash" value="//" checked>
+        <label for="slash">//</label>
+      </div>
+
+      <!-- CSS -->
+      <div class="comment-style-option">
+        <input type="radio" name="comment-style" id="slash-star" value="/*">
+        <label for="slash-star">/*</label>
+      </div>
+
+      <!-- Python -->
+      <div class="comment-style-option">
+        <input type="radio" name="comment-style" id="hashtag" value="#">
+        <label for="hashtag">#</label>
+      </div>
+      
+      <!-- HTML -->
+      <div class="comment-style-option">
+        <input type="radio" name="comment-style" id="html" value="<!">
+        <label for="html">&lt;&excl;</label>
+      </div>
+
+      <!-- Latex -->
+      <div class="comment-style-option">
+        <input type="radio" name="comment-style" id="latex" value="%">
+        <label for="latex">%</label>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="better-comments">
+      <p>Extra Symbol:</p>
+      <div class="better-comments-option">
+        <input type="radio" name="better-comments" id="exclamation" value="!" checked>
+        <label for="exclamation">!</label>
+      </div>
+      
+      <div class="better-comments-option">
+        <input type="radio" name="better-comments" id="question" value="?" >
+        <label for="question">?</label>
+      </div>
+  
+      <div class="better-comments-option">
+        <input type="radio" name="better-comments" id="star" value="*">
+        <label for="star">*</label>
+      </div>
+      
+      <div class="better-comments-option">
+        <input type="radio" name="better-comments" id="todo" value="TODO">
+        <label for="todo">TODO</label>
+      </div>  
+    </div>
+
+    <hr>
+
+    <div class="length-picker">
+      <label for="min-string-length-picker">Minimum String Length</label>
+      <br>
+      <input type="number" name="string-length-picker" id="min-string-length" min="0" value="70" inputmode="numeric">
+    </div>
+
+    <hr>
+
+    <input type="submit" value="Submit">
+  </form>
+
+  <div class="output-field">
+    <p>Generated Comment String:</p>
+    <output id="generated-string">% ! --- SAMPLE --- ! %</output>
+    <br>
+    <br>
+    <button onclick="copyToClipboard()">Copy to Clipboard</button>
+  </div>
+
+  <script>
+    const OUTPUT_FIELD = document.getElementById('generated-string')
+
+    function generateString(event) {
+      event.preventDefault()
+
+      const LABEL = document.getElementById('label').value
+      const DIVIDER_STYLE = document.querySelector('input[name=divider-style]:checked').value
+      const COMMENT_STYLE = document.querySelector('input[name=comment-style]:checked').value
+      const CHOSEN_SYMBOL = document.querySelector('input[name="better-comments"]:checked').value
+      const STRING_LENGTH = document.getElementById('min-string-length').value
+
+      let div1 = DIVIDER_STYLE;
+      let div2 = DIVIDER_STYLE;
+      let divLabel = `${COMMENT_STYLE} ${CHOSEN_SYMBOL} ${div1} ${LABEL} ${div2} ${CHOSEN_SYMBOL} ${COMMENT_STYLE.split('').reverse().join('')}`
+      let lastAddedTo1 = false;
+
+      while(divLabel.length < STRING_LENGTH) {
+        if (!lastAddedTo1) div1 += DIVIDER_STYLE ;
+        else div2 += DIVIDER_STYLE;
+
+        if (COMMENT_STYLE === "<!") {
+          divLabel = `<!${div1} ${LABEL} ${div2}>`
+        } else {
+          if (COMMENT_STYLE === "/*" && CHOSEN_SYMBOL === "*") {
+            divLabel = `/* ${div1} ${LABEL} ${div2} */`
+          } else {
+            divLabel = `${COMMENT_STYLE} ${CHOSEN_SYMBOL} ${div1} ${LABEL} ${div2} ${CHOSEN_SYMBOL} ${COMMENT_STYLE.split('').reverse().join('')}`
+          }
+        }
+
+        lastAddedTo1 = !lastAddedTo1
+      }
+
+      OUTPUT_FIELD.innerText = divLabel
+
+      console.log(`String length confirmation: ${divLabel.length}`)
+    }
+
+    function copyToClipboard() {
+      if (OUTPUT_FIELD.innerHTML.length > 0) navigator.clipboard.writeText(OUTPUT_FIELD.innerText)
+    }
+  </script>
+</body>
+</html>
