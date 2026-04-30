@@ -30,6 +30,7 @@ Comment dividers can help to visually separate different sections of a text file
 - *Divider Label* - The text used to label the divider
 - *Divider Style* - The symbol used to pad the spacing of the divider. Options:
   - `-`
+  - `=`
   - `#`
   - `_`
   - `*`
@@ -44,4 +45,5 @@ Comment dividers can help to visually separate different sections of a text file
   - `?`
   - `*`
   - `TODO`
+  - `None`
 - *Minimum String Length* - How long the comment string must at least be. Dictates how many divider padding characters (if any) are added.
